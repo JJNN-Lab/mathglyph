@@ -6,8 +6,8 @@
     <meta name="description" content="JNX MathGlyph: tekst ispisan matematičkim jednačinama." />
     <title>JNX MathGlyph</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d3b6e'/%3E%3Cpath d='M6 22 C 10 4, 14 4, 16 16 S 22 28, 26 10' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-DJojnDhL.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C62IXDDg.css">
+    <script type="module" crossorigin src="./assets/index-ByZSaB6P.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-cyrOAOBy.css">
   </head>
   <!--
     Texts: every element with data-i18n="key" is filled from src/i18n.ts (sr, sr-Cyrl, en);
@@ -352,68 +352,17 @@
       <!-- The screen: fixed outside, the output of the selected section inside. -->
       <div class="panel screen" id="screen" role="tabpanel">
         <div class="pane" data-for="write">
-          <div class="plot-area">
-            <div id="liveEqBox" class="live-eq-box" role="note" data-i18n-aria="anim.liveEq.aria" aria-label="Jednačina krive koja se upravo ispisuje" hidden>
+          <!-- The stage (O-118): the picture as a poster A4, its parts in the chosen order; the inscription and the
+               live equation are drawn live between the static layers under and over them. -->
+          <div class="stage" id="stage">
+            <div class="stage-under" id="stageUnder" aria-hidden="true"></div>
+            <div id="plot" class="plot-scroll stage-ink" tabindex="0" role="group" data-i18n-aria="plot.aria" aria-label="Grafik"></div>
+            <div id="liveEqBox" class="live-eq-box stage-live" role="note" data-i18n-aria="anim.liveEq.aria" aria-label="Jednačina krive koja se upravo ispisuje" hidden>
               <div class="live-eq-head"><span id="liveEqLabel" class="live-eq-label"></span><span id="liveEqPoint" class="live-eq-point"></span></div>
               <div id="liveEqFormula" class="live-eq-formula"></div>
             </div>
-            <div id="plot" class="plot-scroll" tabindex="0" role="group" data-i18n-aria="plot.aria" aria-label="Grafik"></div>
+            <div class="stage-over" id="stageOver" aria-hidden="true"></div>
           </div>
-          <figure id="complexSide" class="lens-side" hidden>
-            <canvas id="complexSideCanvas" class="complex-side" role="img" data-i18n-aria="complexSide.aria" aria-label="Ravan z obojena funkcijom f"></canvas>
-            <figcaption class="hint" id="complexSideNote"></figcaption>
-          </figure>
-          <figure id="stormSide" class="lens-side" hidden>
-            <div id="stormSidePlot"></div>
-            <div class="storm-controls">
-              <button id="stormPlay" type="button" data-i18n="storm.play">⚡ Munja i grom</button>
-              <label><span data-i18n="storm.dist">Udaljenost oluje</span> <input id="stormDist" type="range" min="0.1" max="5" step="0.1" value="1" /> <output id="stormDistOut"></output></label>
-              <label><span data-i18n="storm.temp">Temperatura</span> <input id="stormT" type="range" min="-5" max="40" step="0.5" value="25" /> <output id="stormTOut"></output></label>
-              <label><span data-i18n="storm.dew">Tačka rose</span> <input id="stormTd" type="range" min="-20" max="36" step="0.5" value="9" /> <output id="stormTdOut"></output></label>
-              <output id="stormCount" class="anim-t"></output>
-            </div>
-            <figcaption class="hint" id="stormSideNote"></figcaption>
-          </figure>
-          <figure id="neuralSide" class="lens-side" hidden>
-            <div id="neuralSidePlot"></div>
-            <figcaption class="hint" id="neuralSideNote"></figcaption>
-          </figure>
-          <figure id="bitsSide" class="lens-side" hidden>
-            <div id="bitsSidePlot"></div>
-            <figcaption class="hint" id="bitsSideNote"></figcaption>
-          </figure>
-          <figure id="geoSide" class="lens-side" hidden>
-            <div id="geoSidePlot"></div>
-            <figcaption class="hint" id="geoSideNote"></figcaption>
-          </figure>
-          <figure id="teslaSide" class="lens-side" hidden>
-            <div id="teslaSidePlot"></div>
-            <figcaption class="hint" id="teslaSideNote"></figcaption>
-          </figure>
-          <figure id="fluidSide" class="lens-side" hidden>
-            <div id="fluidSidePlot"></div>
-            <figcaption class="hint" id="fluidSideNote"></figcaption>
-          </figure>
-          <figure id="opticsSide" class="lens-side" hidden>
-            <div id="opticsSidePlot"></div>
-            <figcaption class="hint" id="opticsSideNote"></figcaption>
-          </figure>
-          <figure id="oscSide" class="lens-side" hidden>
-            <div id="oscSidePlot"></div>
-            <figcaption class="hint" id="oscSideNote"></figcaption>
-          </figure>
-          <figure id="fourierSide" class="lens-side" hidden>
-            <div id="fourierSidePlot"></div>
-            <figcaption class="hint" id="fourierSideNote"></figcaption>
-          </figure>
-          <figure id="bezierSide" class="lens-side" hidden>
-            <div id="bezierSidePlot"></div>
-            <figcaption class="hint" id="bezierSideNote"></figcaption>
-          </figure>
-          <figure id="lensSide" class="lens-side" hidden>
-            <div id="lensSidePlot"></div>
-            <figcaption class="hint" id="lensSideNote"></figcaption>
-          </figure>
         </div>
         <div class="pane export" id="equations" data-for="equations" hidden>
           <h2 id="exportTitle" class="pane-title"></h2>
@@ -528,7 +477,6 @@
                 <output id="speedOut" class="anim-t">8 s</output>
               </label>
               <label id="epicyclesField" hidden><input id="epicycles" type="checkbox" checked /> <span data-i18n="anim.epicycles">Epicikli</span></label>
-              <label id="liveEqField"><input id="liveEq" type="checkbox" checked /> <span data-i18n="anim.liveEq">Jednačina uživo</span></label>
               <label id="writingSoundField" data-i18n-title="anim.sound.title" title="Ton prati pero: visina tona je visina pera, levo-desno je x, jačina je brzina"><input id="writingSound" type="checkbox" /> <span data-i18n="anim.sound">Zvuk ispisa</span> <output id="writingSoundOut" class="anim-t"></output></label>
               <input id="scrub" type="range" min="0" max="1000" step="1" value="1000" data-i18n-aria="anim.scrub" aria-label="Napredak ispisivanja" />
               <output id="scrubOut" class="anim-t"></output>
@@ -556,10 +504,25 @@
             <p class="hint" id="glyphHint"></p>
             <div id="glyphEq" class="glyph-eq"></div>
           </div>
+          <fieldset class="order-field">
+            <legend class="label" data-i18n="imageParts">Šta je na slici</legend>
+            <span id="lblSide" hidden data-i18n="print.side">Strana</span><span id="lblSize" hidden data-i18n="print.size">Veličina</span>
+            <span class="field-hint" data-i18n="order.hint">Prevuci ⠿ (ili ↑ ↓) da promeniš redosled na slici, odozgo nadole.</span>
+            <ol id="imageOrder" class="order-list">
+              <li data-part="live"><span class="grip" aria-hidden="true">⠿</span><span class="order-label"><label id="liveEqField"><input id="liveEq" type="checkbox" checked /> <span data-i18n="anim.liveEq">Jednačina uživo</span></label></span><span class="order-move"><button type="button" class="order-up" data-i18n-aria="order.up" aria-label="Pomeri gore">↑</button><button type="button" class="order-down" data-i18n-aria="order.down" aria-label="Pomeri dole">↓</button></span></li>
+              <li data-part="inscription"><span class="grip" aria-hidden="true">⠿</span><span class="order-label" data-i18n="order.inscription">Ispis (natpis)</span><span class="order-move"><button type="button" class="order-up" data-i18n-aria="order.up" aria-label="Pomeri gore">↑</button><button type="button" class="order-down" data-i18n-aria="order.down" aria-label="Pomeri dole">↓</button></span></li>
+              <li data-part="style"><span class="grip" aria-hidden="true">⠿</span><span class="order-label"><label><input id="styleName" type="checkbox" /> <span data-i18n="styleName">Naziv stila</span></label> <label><input id="styleParams" type="checkbox" /> <span data-i18n="styleParams">Parametri stila</span></label></span><span class="order-move"><button type="button" class="order-up" data-i18n-aria="order.up" aria-label="Pomeri gore">↑</button><button type="button" class="order-down" data-i18n-aria="order.down" aria-label="Pomeri dole">↓</button></span></li>
+              <li data-part="formula"><span class="grip" aria-hidden="true">⠿</span><span class="order-label"><label><input id="caption" type="checkbox" checked /> <span data-i18n="caption">Jednačina stila</span></label></span><span class="order-move"><button type="button" class="order-up" data-i18n-aria="order.up" aria-label="Pomeri gore">↑</button><button type="button" class="order-down" data-i18n-aria="order.down" aria-label="Pomeri dole">↓</button></span></li>
+              <li data-part="counts"><span class="grip" aria-hidden="true">⠿</span><span class="order-label"><label><input id="counts" type="checkbox" checked /> <span data-i18n="counts">Broj slova i krivih</span></label></span><span class="order-move"><button type="button" class="order-up" data-i18n-aria="order.up" aria-label="Pomeri gore">↑</button><button type="button" class="order-down" data-i18n-aria="order.down" aria-label="Pomeri dole">↓</button></span></li>
+              <li data-part="slogan"><span class="grip" aria-hidden="true">⠿</span><span class="order-label" data-i18n="order.slogan">Slogan (uvek)</span><span class="order-move"><button type="button" class="order-up" data-i18n-aria="order.up" aria-label="Pomeri gore">↑</button><button type="button" class="order-down" data-i18n-aria="order.down" aria-label="Pomeri dole">↓</button></span></li>
+            </ol>
+          </fieldset>
+          <div class="checks stage-checks">
+            <label><input id="wall" type="checkbox" /> <span data-i18n="wall">Jednačine u pozadini</span></label>
+          </div>
           <label class="check-line"><input id="traces" type="checkbox" /> <span data-i18n="traces">Tragovi nastanka</span></label>
           <label class="check-line"><input id="enhanced" type="checkbox" checked /> <span data-i18n="enhanced">Pojačan prikaz</span></label>
           <label data-i18n-title="fit.title" title="Isključi za veća slova, uz pomeranje levo-desno"><input id="fit" type="checkbox" checked /> <span data-i18n="fit">Ceo natpis na ekranu</span></label>
-          <label class="check-line"><input id="sideView" type="checkbox" checked /> <span data-i18n="sideView">Bočni prikaz stila</span></label>
           <details class="more" id="moreSettings">
             <summary data-i18n="more.settings">Više podešavanja</summary>
             <label class="field">
@@ -940,23 +903,9 @@
                 </select>
               </label>
               <label class="check-line"><input id="mirror" type="checkbox" /> <span data-i18n="print.mirror">Ogledalo (za termo-transfer peglom)</span></label>
-            </div>
-            <fieldset class="order-field">
-              <legend class="label" data-i18n="imageParts">Šta je na slici</legend>
-              <span id="lblSide" hidden data-i18n="print.side">Strana</span><span id="lblSize" hidden data-i18n="print.size">Veličina</span>
-              <span class="field-hint" data-i18n="order.hint">Prevuci ⠿ (ili ↑ ↓) da promeniš redosled na slici, odozgo nadole.</span>
-              <ol id="imageOrder" class="order-list">
-                <li data-part="inscription"><span class="grip" aria-hidden="true">⠿</span><span class="order-label" data-i18n="order.inscription">Ispis (natpis)</span><span class="order-move"><button type="button" class="order-up" data-i18n-aria="order.up" aria-label="Pomeri gore">↑</button><button type="button" class="order-down" data-i18n-aria="order.down" aria-label="Pomeri dole">↓</button></span></li>
-                <li data-part="style"><span class="grip" aria-hidden="true">⠿</span><span class="order-label"><label><input id="styleName" type="checkbox" /> <span data-i18n="styleName">Naziv stila</span></label> <label><input id="styleParams" type="checkbox" /> <span data-i18n="styleParams">Parametri stila</span></label></span><span class="order-move"><button type="button" class="order-up" data-i18n-aria="order.up" aria-label="Pomeri gore">↑</button><button type="button" class="order-down" data-i18n-aria="order.down" aria-label="Pomeri dole">↓</button></span></li>
-                <li data-part="formula"><span class="grip" aria-hidden="true">⠿</span><span class="order-label"><label><input id="caption" type="checkbox" checked /> <span data-i18n="caption">Jednačina stila</span></label></span><span class="order-move"><button type="button" class="order-up" data-i18n-aria="order.up" aria-label="Pomeri gore">↑</button><button type="button" class="order-down" data-i18n-aria="order.down" aria-label="Pomeri dole">↓</button></span></li>
-                <li data-part="counts"><span class="grip" aria-hidden="true">⠿</span><span class="order-label"><label><input id="counts" type="checkbox" checked /> <span data-i18n="counts">Broj slova i krivih</span></label></span><span class="order-move"><button type="button" class="order-up" data-i18n-aria="order.up" aria-label="Pomeri gore">↑</button><button type="button" class="order-down" data-i18n-aria="order.down" aria-label="Pomeri dole">↓</button></span></li>
-                <li data-part="slogan"><span class="grip" aria-hidden="true">⠿</span><span class="order-label" data-i18n="order.slogan">Slogan (uvek)</span><span class="order-move"><button type="button" class="order-up" data-i18n-aria="order.up" aria-label="Pomeri gore">↑</button><button type="button" class="order-down" data-i18n-aria="order.down" aria-label="Pomeri dole">↓</button></span></li>
-              </ol>
-            </fieldset>
-            <details class="more" id="moreImage">
-              <summary data-i18n="more.image">Više opcija slike</summary>
-              <fieldset class="checks">
-                <label><input id="wall" type="checkbox" /> <span data-i18n="wall">Jednačine u pozadini</span></label>
+              <div id="sideField" class="field side-field" hidden>
+                <span class="label" data-i18n="print.onSide">Na kojoj strani je šta</span>
+                <ul id="sideList" class="side-list"></ul>
                 <label id="wallSideField" class="wall-side" hidden><span data-i18n="print.wallSide">Jednačine u pozadini na strani</span>
                   <select id="wallSide">
                     <option value="front" data-i18n="print.front">Prednja</option>
@@ -964,10 +913,12 @@
                     <option value="both" data-i18n="print.both">Obe</option>
                   </select>
                 </label>
-                <label><input id="tracesImage" type="checkbox" /> <span data-i18n="traces">Tragovi nastanka</span></label>
-                <label><input id="liveEqImage" type="checkbox" checked /> <span data-i18n="liveEqImage">Jednačina uživo (GIF, animirani SVG)</span></label>
+              </div>
+            </div>
+            <details class="more" id="moreImage">
+              <summary data-i18n="more.image">Više opcija slike</summary>
+              <fieldset class="checks">
                 <label><input id="transparent" type="checkbox" /> <span data-i18n="transparent">Providna pozadina (PNG, SVG)</span></label>
-                <label><input id="posterGrid" type="checkbox" /> <span data-i18n="posterGrid">XY mreža oko natpisa</span></label>
                 <label><input id="gridFull" type="checkbox" /> <span data-i18n="gridFull">Koordinatni sistem preko cele slike</span></label>
               </fieldset>
               <div class="field moment-field">
