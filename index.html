@@ -6,8 +6,8 @@
     <meta name="description" content="JNX MathGlyph: tekst ispisan matematičkim jednačinama." />
     <title>JNX MathGlyph</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d3b6e'/%3E%3Cpath d='M6 22 C 10 4, 14 4, 16 16 S 22 28, 26 10' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-DrPVxU3C.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BBkoW29D.css">
+    <script type="module" crossorigin src="./assets/index-i_Nds_78.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Df6OAXDt.css">
   </head>
   <!--
     Texts: every element with data-i18n="key" is filled from src/i18n.ts (sr, sr-Cyrl, en);
@@ -349,6 +349,7 @@
         <button type="button" role="tab" id="nav-equations" data-section="equations" aria-controls="screen" aria-selected="false" tabindex="-1"><span class="rail-ico" aria-hidden="true">ƒ</span><span data-i18n="eq.title">Jednačine</span></button>
         <button type="button" role="tab" id="nav-lab" data-section="lab" aria-controls="screen" aria-selected="false" tabindex="-1"><span class="rail-ico" aria-hidden="true">⚗</span><span data-i18n="lab.title">Laboratorija</span></button>
         <button type="button" role="tab" id="nav-image" data-section="image" aria-controls="screen" aria-selected="false" tabindex="-1"><span class="rail-ico" aria-hidden="true">⎙</span><span data-i18n="img.title">Slika i štampa</span></button>
+        <button type="button" role="tab" id="nav-kids" data-section="kids" aria-controls="screen" aria-selected="false" tabindex="-1"><span class="rail-ico" aria-hidden="true">☺</span><span data-i18n="nav.kids">Deca</span></button>
       </nav>
 
       <!-- The Player (O-117): the screen, its commands at the bottom and the panel of the section on the right. -->
@@ -453,6 +454,10 @@
             </div>
           </div>
         </div>
+        <div class="pane kids" id="kidsSection" data-for="kids" hidden>
+          <h2 id="kidsTitle" class="pane-title"></h2>
+          <div id="kidsStage" class="kids-stage"></div>
+        </div>
         <div class="pane image-section" id="imageSection" data-for="image" hidden>
           <p class="hint" id="imageHint"></p>
           <div id="imagePanel" class="image-panel">
@@ -492,6 +497,11 @@
         </div>
         <div class="cmd actions" id="exportActions" data-for="equations" hidden></div>
         <div class="cmd actions" id="labActions" data-for="lab" hidden></div>
+        <div class="cmd actions kids-actions" data-for="kids" hidden>
+          <button type="button" id="kidsReset" data-i18n="kids.reset">↺ Ispočetka</button>
+          <button type="button" id="kidsPrint" class="primary" data-i18n="kids.print">🖨 Štampaj list</button>
+          <p class="hint kids-note" id="kidsNote" aria-live="polite"></p>
+        </div>
         <div class="cmd" data-for="image" hidden>
           <div class="actions image-actions" id="imageActions"></div>
           <p class="hint" id="gifStatus" aria-live="polite"></p>
@@ -914,6 +924,35 @@
             <pre id="holoEq" class="export-text wave-eq"></pre>
             <button type="button" class="link-btn" data-sci="hologram" data-i18n="sci.button">Kako ovo radi?</button>
           </div>
+        </div>
+        <div class="opt kids" data-for="kids" hidden>
+          <div class="tabs kids-tabs" role="tablist" data-i18n-aria="kids.aria.tabs" aria-label="Igre">
+            <button type="button" role="tab" data-kids="dots" aria-selected="true" data-i18n="kids.dots">Spoji tačke</button>
+            <button type="button" role="tab" data-kids="trace" aria-selected="false" data-i18n="kids.trace">Prati slova</button>
+            <button type="button" role="tab" data-kids="color" aria-selected="false" data-i18n="kids.color">Bojanka</button>
+          </div>
+          <p class="hint" id="kidsHint"></p>
+          <label class="field" id="kidsGapField">
+            <span class="label" data-i18n="kids.gap">Tačke</span>
+            <select id="kidsGap">
+              <option value="1.6" data-i18n="kids.gap.dense">Gusto (lakše)</option>
+              <option value="2.6" selected data-i18n="kids.gap.mid">Srednje</option>
+              <option value="4" data-i18n="kids.gap.sparse">Retko (teže)</option>
+            </select>
+          </label>
+          <label class="field" id="kidsLevelField" hidden>
+            <span class="label" data-i18n="kids.level">Težina</span>
+            <select id="kidsLevel">
+              <option value="1.6" data-i18n="kids.level.easy">Lako</option>
+              <option value="1" selected data-i18n="kids.level.mid">Srednje</option>
+              <option value="0.6" data-i18n="kids.level.hard">Teško</option>
+            </select>
+          </label>
+          <div class="field" id="kidsColorField" hidden>
+            <span class="label" data-i18n="kids.colorPick">Boja</span>
+            <div class="kids-swatches" id="kidsSwatches" role="radiogroup" data-i18n-aria="kids.colorPick" aria-label="Boja"></div>
+          </div>
+          <p class="note" data-i18n="kids.note.equations">I tačke i potezi i obrisi slova su izračunati iz jednačina natpisa.</p>
         </div>
         <div class="opt" data-for="image" hidden>
           <div class="image-options">
