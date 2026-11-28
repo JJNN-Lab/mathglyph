@@ -6,8 +6,8 @@
     <meta name="description" content="JNX MathGlyph: tekst ispisan matematičkim jednačinama." />
     <title>JNX MathGlyph</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d3b6e'/%3E%3Cpath d='M6 22 C 10 4, 14 4, 16 16 S 22 28, 26 10' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-DO3QuXVZ.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DLp7DmTW.css">
+    <script type="module" crossorigin src="./assets/index-DrPVxU3C.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BBkoW29D.css">
   </head>
   <!--
     Texts: every element with data-i18n="key" is filled from src/i18n.ts (sr, sr-Cyrl, en);
@@ -269,10 +269,11 @@
         </label>
         <label class="app-theme"><span data-i18n="header.appTheme">Izgled aplikacije</span>
           <select id="appTheme">
-            <option value="classic" selected data-i18n="appTheme.classic">JNX Classic</option>
-            <option value="dark" data-i18n="appTheme.dark">JNX Dark</option>
-            <option value="hifi" data-i18n="appTheme.hifi">JNX Hi-Fi</option>
-            <option value="white" data-i18n="appTheme.white">JNX White</option>
+            <option value="classic" selected data-i18n="appTheme.classic">Classic</option>
+            <option value="dark" data-i18n="appTheme.dark">Dark</option>
+            <option value="hifi" data-i18n="appTheme.hifi">Hi-Fi</option>
+            <option value="neon" data-i18n="appTheme.neon">Neon</option>
+            <option value="white" data-i18n="appTheme.white">White</option>
             <option value="system" data-i18n="appTheme.system">Sistemski</option>
           </select>
         </label>
@@ -316,6 +317,7 @@
       <details class="sci" data-style="blackhole"><summary data-i18n="sci.blackhole.title"></summary><div class="sci-body" data-i18n="sci.blackhole" data-i18n-html></div></details>
       <details class="sci" data-style="physics"><summary data-i18n="sci.physics.title"></summary><div class="sci-body" data-i18n="sci.physics" data-i18n-html></div></details>
       <details class="sci" data-style="relativity"><summary data-i18n="sci.relativity.title"></summary><div class="sci-body" data-i18n="sci.relativity" data-i18n-html></div></details>
+      <details class="sci" data-style="improbability"><summary data-i18n="sci.improbability.title"></summary><div class="sci-body" data-i18n="sci.improbability" data-i18n-html></div></details>
       <details class="sci" data-style="cipher"><summary data-i18n="sci.cipher.title"></summary><div class="sci-body" data-i18n="sci.cipher" data-i18n-html></div></details>
       <details class="sci" data-style="evolution"><summary data-i18n="sci.evolution.title"></summary><div class="sci-body" data-i18n="sci.evolution" data-i18n-html></div></details>
       <details class="sci" data-style="heat"><summary data-i18n="sci.heat.title"></summary><div class="sci-body" data-i18n="sci.heat" data-i18n-html></div></details>
@@ -413,6 +415,9 @@
               <div id="cipherFreq" class="cipher-freq"></div>
               <div id="cipherMachine" class="cipher-machine"></div>
             </div>
+          </div>
+          <div id="improbPanel" class="wave-panel lab-screen" hidden>
+            <canvas id="improbCanvas" class="improb-canvas" width="1200" height="600" role="img" data-i18n-aria="improb.aria" aria-label="Molekuli gasa i natpis koji pokušavaju da ispišu"></canvas>
           </div>
           <div id="relPanel" class="wave-panel lab-screen" hidden>
             <div id="relPlot" class="rel-plot"></div>
@@ -545,10 +550,10 @@
               <span class="label" data-i18n="plotTheme">Tema ispisa</span>
               <select id="theme">
                 <option value="app" selected data-i18n="theme.app">Kao aplikacija</option>
-                <option value="jnx-classic" data-i18n="theme.jnx-classic">JNX Classic</option>
-                <option value="jnx-dark" data-i18n="theme.jnx-dark">JNX Dark</option>
-                <option value="jnx-hifi" data-i18n="theme.jnx-hifi">JNX Hi-Fi: zeleno digitalno mastilo</option>
-                <option value="jnx-white" data-i18n="theme.jnx-white">JNX White</option>
+                <option value="jnx-classic" data-i18n="theme.jnx-classic">Classic</option>
+                <option value="jnx-dark" data-i18n="theme.jnx-dark">Dark</option>
+                <option value="jnx-hifi" data-i18n="theme.jnx-hifi">Hi-Fi: zeleno digitalno mastilo</option>
+                <option value="jnx-white" data-i18n="theme.jnx-white">White</option>
                 <option value="svetla" data-i18n="theme.svetla">Svetla</option>
                 <option value="tamna" data-i18n="theme.tamna">Tamna</option>
                 <option value="neon" data-i18n="theme.neon">Neon: tamna, sjaj</option>
@@ -617,6 +622,7 @@
             <button type="button" role="tab" data-format="relativnost" aria-selected="false" data-i18n="tab.relativnost">Relativnost</button>
             <button type="button" role="tab" data-format="trid" aria-selected="false" data-i18n="tab.trid">3D</button>
             <button type="button" role="tab" data-format="sifre" aria-selected="false" data-i18n="tab.sifre">Šifre</button>
+            <button type="button" role="tab" data-format="neverovatnoca" aria-selected="false" data-i18n="tab.neverovatnoca">Neverovatnoća</button>
             <button type="button" role="tab" data-format="staako" aria-selected="false" data-i18n="tab.staako">Šta ako?</button>
           </div>
           <p class="hint" id="labHint"></p>
@@ -749,6 +755,30 @@
             <p class="hint" id="cipherNote" aria-live="polite"></p>
             <pre id="cipherEq" class="export-text wave-eq"></pre>
             <button type="button" class="link-btn" data-sci="cipher" data-i18n="sci.button">Kako ovo radi?</button>
+          </div>
+          <div class="lab-ctl" data-panel="improbPanel" hidden>
+            <div class="wave-controls">
+              <button type="button" id="improbPlay" class="primary" data-i18n="improb.play">▶ Pusti molekule</button>
+              <button type="button" id="improbReset" data-i18n="improb.reset">Ispočetka</button>
+            </div>
+            <div class="wave-controls">
+              <label class="wave-time">
+                <span class="label" data-i18n="improb.beta">Neverovatnoća β</span>
+                <input type="range" id="improbBeta" min="0" max="100" step="1" value="0" />
+              </label>
+              <output id="improbBetaOut" for="improbBeta"></output>
+            </div>
+            <label class="field">
+              <span class="label" data-i18n="improb.n">Broj molekula</span>
+              <select id="improbN">
+                <option value="300">300</option>
+                <option value="1000" selected>1000</option>
+                <option value="3000">3000</option>
+              </select>
+            </label>
+            <p class="hint" id="improbNote" aria-live="polite"></p>
+            <pre id="improbEq" class="export-text wave-eq"></pre>
+            <button type="button" class="link-btn" data-sci="improbability" data-i18n="sci.button">Kako ovo radi?</button>
           </div>
           <div class="lab-ctl" data-panel="relPanel" hidden>
             <div class="wave-controls">
