@@ -6,8 +6,8 @@
     <meta name="description" content="JNX MathGlyph: tekst ispisan matematičkim jednačinama." />
     <title>JNX MathGlyph</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d3b6e'/%3E%3Cpath d='M6 22 C 10 4, 14 4, 16 16 S 22 28, 26 10' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-BQnfBy5m.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DlQy_B-k.css">
+    <script type="module" crossorigin src="./assets/index-DJojnDhL.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C62IXDDg.css">
   </head>
   <!--
     Texts: every element with data-i18n="key" is filled from src/i18n.ts (sr, sr-Cyrl, en);
@@ -20,99 +20,11 @@
         <h1>JNX MathGlyph</h1>
         <p class="tagline">Words written by mathematics.</p>
       </div>
-      <div class="top-actions">
-        <label class="app-theme"><span data-i18n="header.lang">Jezik</span>
-          <select id="lang">
-            <option value="sr" lang="sr-Latn">Srpski (latinica)</option>
-            <option value="sr-Cyrl" lang="sr-Cyrl">Српски (ћирилица)</option>
-            <option value="en" lang="en">English</option>
-          </select>
-        </label>
-        <label class="app-theme"><span data-i18n="header.appTheme">Izgled aplikacije</span>
-          <select id="appTheme">
-            <option value="system" selected data-i18n="appTheme.system">Sistemski</option>
-            <option value="light" data-i18n="appTheme.light">Svetli</option>
-            <option value="dark" data-i18n="appTheme.dark">Tamni</option>
-          </select>
-        </label>
-        <button id="helpBtn" type="button" data-i18n="header.help">Pomoć</button>
-        <span class="version" id="version"></span>
-      </div>
-    </header>
-
-    <dialog id="help" class="help" aria-labelledby="helpTitle">
-      <div class="export-head">
-        <h2 id="helpTitle" data-i18n="help.title">O aplikaciji JNX MathGlyph</h2>
-        <button id="helpClose" type="button" data-i18n-aria="close" aria-label="Zatvori">×</button>
-      </div>
-      <div class="help-body" data-i18n="help.body" data-i18n-html></div>
-      <p class="hint" id="helpVersion"></p>
-    </dialog>
-
-    <dialog id="science" class="help science" aria-labelledby="sciTitle">
-      <div class="export-head">
-        <h2 id="sciTitle" data-i18n="sci.title">Matematika iza stilova</h2>
-        <button id="sciClose" type="button" data-i18n-aria="close" aria-label="Zatvori">×</button>
-      </div>
-      <p class="hint" data-i18n="sci.intro"></p>
-      <details class="sci" data-style="bezier"><summary data-i18n="sci.bezier.title"></summary><div class="sci-body" data-i18n="sci.bezier" data-i18n-html></div></details>
-      <details class="sci" data-style="fourier"><summary data-i18n="sci.fourier.title"></summary><div class="sci-body" data-i18n="sci.fourier" data-i18n-html></div></details>
-      <details class="sci" data-style="minimal"><summary data-i18n="sci.minimal.title"></summary><div class="sci-body" data-i18n="sci.minimal" data-i18n-html></div></details>
-      <details class="sci" data-style="blueprint"><summary data-i18n="sci.blueprint.title"></summary><div class="sci-body" data-i18n="sci.blueprint" data-i18n-html></div></details>
-      <details class="sci" data-style="calligraphy"><summary data-i18n="sci.calligraphy.title"></summary><div class="sci-body" data-i18n="sci.calligraphy" data-i18n-html></div></details>
-      <details class="sci" data-style="astronomy"><summary data-i18n="sci.astronomy.title"></summary><div class="sci-body" data-i18n="sci.astronomy" data-i18n-html></div></details>
-      <details class="sci" data-style="neural"><summary data-i18n="sci.neural.title"></summary><div class="sci-body" data-i18n="sci.neural" data-i18n-html></div></details>
-      <details class="sci" data-style="bits"><summary data-i18n="sci.bits.title"></summary><div class="sci-body" data-i18n="sci.bits" data-i18n-html></div></details>
-      <details class="sci" data-style="geo"><summary data-i18n="sci.geo.title"></summary><div class="sci-body" data-i18n="sci.geo" data-i18n-html></div></details>
-      <details class="sci" data-style="tesla"><summary data-i18n="sci.tesla.title"></summary><div class="sci-body" data-i18n="sci.tesla" data-i18n-html></div></details>
-      <details class="sci" data-style="fluid"><summary data-i18n="sci.fluid.title"></summary><div class="sci-body" data-i18n="sci.fluid" data-i18n-html></div></details>
-      <details class="sci" data-style="optics"><summary data-i18n="sci.optics.title"></summary><div class="sci-body" data-i18n="sci.optics" data-i18n-html></div></details>
-      <details class="sci" data-style="oscilloscope"><summary data-i18n="sci.oscilloscope.title"></summary><div class="sci-body" data-i18n="sci.oscilloscope" data-i18n-html></div></details>
-      <details class="sci" data-style="meteo"><summary data-i18n="sci.meteo.title"></summary><div class="sci-body" data-i18n="sci.meteo" data-i18n-html></div></details>
-      <details class="sci" data-style="thermo"><summary data-i18n="sci.thermo.title"></summary><div class="sci-body" data-i18n="sci.thermo" data-i18n-html></div></details>
-      <details class="sci" data-style="robot"><summary data-i18n="sci.robot.title"></summary><div class="sci-body" data-i18n="sci.robot" data-i18n-html></div></details>
-      <details class="sci" data-style="complex"><summary data-i18n="sci.complex.title"></summary><div class="sci-body" data-i18n="sci.complex" data-i18n-html></div></details>
-      <details class="sci" data-style="blackhole"><summary data-i18n="sci.blackhole.title"></summary><div class="sci-body" data-i18n="sci.blackhole" data-i18n-html></div></details>
-      <details class="sci" data-style="physics"><summary data-i18n="sci.physics.title"></summary><div class="sci-body" data-i18n="sci.physics" data-i18n-html></div></details>
-      <details class="sci" data-style="relativity"><summary data-i18n="sci.relativity.title"></summary><div class="sci-body" data-i18n="sci.relativity" data-i18n-html></div></details>
-      <details class="sci" data-style="cipher"><summary data-i18n="sci.cipher.title"></summary><div class="sci-body" data-i18n="sci.cipher" data-i18n-html></div></details>
-      <details class="sci" data-style="evolution"><summary data-i18n="sci.evolution.title"></summary><div class="sci-body" data-i18n="sci.evolution" data-i18n-html></div></details>
-      <details class="sci" data-style="heat"><summary data-i18n="sci.heat.title"></summary><div class="sci-body" data-i18n="sci.heat" data-i18n-html></div></details>
-      <details class="sci" data-style="quantum"><summary data-i18n="sci.quantum.title"></summary><div class="sci-body" data-i18n="sci.quantum" data-i18n-html></div></details>
-      <details class="sci" data-style="three"><summary data-i18n="sci.three.title"></summary><div class="sci-body" data-i18n="sci.three" data-i18n-html></div></details>
-      <details class="sci" data-style="chladni"><summary data-i18n="sci.chladni.title"></summary><div class="sci-body" data-i18n="sci.chladni" data-i18n-html></div></details>
-      <details class="sci" data-style="hologram"><summary data-i18n="sci.hologram.title"></summary><div class="sci-body" data-i18n="sci.hologram" data-i18n-html></div></details>
-    </dialog>
-
-    <dialog id="saveDialog" class="help save-dialog" aria-labelledby="saveTitle">
-      <div class="export-head">
-        <h2 id="saveTitle" data-i18n="save.title">Sačuvaj ili odštampaj sliku</h2>
-        <button id="saveClose" type="button" data-i18n-aria="close" aria-label="Zatvori">×</button>
-      </div>
-      <label class="check-line"><span data-i18n="save.scale">Veličina PNG-a</span>
-        <select id="saveScale">
-          <option value="1">1×</option>
-          <option value="2" selected>2×</option>
-          <option value="4">4×</option>
-        </select>
-      </label>
-      <ul id="saveList" class="save-list"></ul>
-      <p class="hint" id="saveNote" data-i18n="save.note">Svaka slika je izračunata iz jednačina tvog natpisa. SVG ostaje vektorski (oštar u svakoj veličini), PNG je slika u pikselima, a štampa otvara pregled štampe sa slikom preko cele strane.</p>
-    </dialog>
-
-    <main class="app" id="app" data-section="write">
-      <nav class="rail" role="tablist" aria-orientation="vertical" data-i18n-aria="nav.aria" aria-label="Odeljci aplikacije">
-        <button type="button" role="tab" id="nav-write" data-section="write" aria-controls="screen" aria-selected="true"><span class="rail-ico" aria-hidden="true">∿</span><span data-i18n="nav.write">Ispis</span></button>
-        <button type="button" role="tab" id="nav-equations" data-section="equations" aria-controls="screen" aria-selected="false" tabindex="-1"><span class="rail-ico" aria-hidden="true">ƒ</span><span data-i18n="eq.title">Jednačine</span></button>
-        <button type="button" role="tab" id="nav-lab" data-section="lab" aria-controls="screen" aria-selected="false" tabindex="-1"><span class="rail-ico" aria-hidden="true">⚗</span><span data-i18n="lab.title">Laboratorija</span></button>
-        <button type="button" role="tab" id="nav-image" data-section="image" aria-controls="screen" aria-selected="false" tabindex="-1"><span class="rail-ico" aria-hidden="true">⎙</span><span data-i18n="img.title">Slika i štampa</span></button>
-      </nav>
-
-      <!-- Above the screen: the text, the style and its parameters, in one row. -->
+      <!-- One thin bar (O-117): the text, the style and its parameters, between the brand and the actions. -->
       <div class="panel topbar" role="group" data-i18n-aria="controls.aria" aria-label="Podešavanja">
         <label class="field">
           <span class="label"><span data-i18n="text">Tekst</span><output id="textCount" class="text-count" aria-live="polite"></output></span>
-          <textarea id="text" rows="2" spellcheck="false" maxlength="280"></textarea>
+          <textarea id="text" rows="1" spellcheck="false" maxlength="280"></textarea>
         </label>
         <label class="field">
           <span class="label" data-i18n="style">Matematički stil</span>
@@ -347,7 +259,96 @@
           <span class="field-hint" data-i18n="physics.hint"></span>
         </div>
       </div>
+      <div class="top-actions">
+        <label class="app-theme"><span data-i18n="header.lang">Jezik</span>
+          <select id="lang">
+            <option value="sr" lang="sr-Latn">Srpski (latinica)</option>
+            <option value="sr-Cyrl" lang="sr-Cyrl">Српски (ћирилица)</option>
+            <option value="en" lang="en">English</option>
+          </select>
+        </label>
+        <label class="app-theme"><span data-i18n="header.appTheme">Izgled aplikacije</span>
+          <select id="appTheme">
+            <option value="system" selected data-i18n="appTheme.system">Sistemski</option>
+            <option value="light" data-i18n="appTheme.light">Svetli</option>
+            <option value="dark" data-i18n="appTheme.dark">Tamni</option>
+          </select>
+        </label>
+        <button id="helpBtn" type="button" data-i18n="header.help">Pomoć</button>
+        <span class="version" id="version"></span>
+      </div>
+    </header>
 
+    <dialog id="help" class="help" aria-labelledby="helpTitle">
+      <div class="export-head">
+        <h2 id="helpTitle" data-i18n="help.title">O aplikaciji JNX MathGlyph</h2>
+        <button id="helpClose" type="button" data-i18n-aria="close" aria-label="Zatvori">×</button>
+      </div>
+      <div class="help-body" data-i18n="help.body" data-i18n-html></div>
+      <p class="hint" id="helpVersion"></p>
+    </dialog>
+
+    <dialog id="science" class="help science" aria-labelledby="sciTitle">
+      <div class="export-head">
+        <h2 id="sciTitle" data-i18n="sci.title">Matematika iza stilova</h2>
+        <button id="sciClose" type="button" data-i18n-aria="close" aria-label="Zatvori">×</button>
+      </div>
+      <p class="hint" data-i18n="sci.intro"></p>
+      <details class="sci" data-style="bezier"><summary data-i18n="sci.bezier.title"></summary><div class="sci-body" data-i18n="sci.bezier" data-i18n-html></div></details>
+      <details class="sci" data-style="fourier"><summary data-i18n="sci.fourier.title"></summary><div class="sci-body" data-i18n="sci.fourier" data-i18n-html></div></details>
+      <details class="sci" data-style="minimal"><summary data-i18n="sci.minimal.title"></summary><div class="sci-body" data-i18n="sci.minimal" data-i18n-html></div></details>
+      <details class="sci" data-style="blueprint"><summary data-i18n="sci.blueprint.title"></summary><div class="sci-body" data-i18n="sci.blueprint" data-i18n-html></div></details>
+      <details class="sci" data-style="calligraphy"><summary data-i18n="sci.calligraphy.title"></summary><div class="sci-body" data-i18n="sci.calligraphy" data-i18n-html></div></details>
+      <details class="sci" data-style="astronomy"><summary data-i18n="sci.astronomy.title"></summary><div class="sci-body" data-i18n="sci.astronomy" data-i18n-html></div></details>
+      <details class="sci" data-style="neural"><summary data-i18n="sci.neural.title"></summary><div class="sci-body" data-i18n="sci.neural" data-i18n-html></div></details>
+      <details class="sci" data-style="bits"><summary data-i18n="sci.bits.title"></summary><div class="sci-body" data-i18n="sci.bits" data-i18n-html></div></details>
+      <details class="sci" data-style="geo"><summary data-i18n="sci.geo.title"></summary><div class="sci-body" data-i18n="sci.geo" data-i18n-html></div></details>
+      <details class="sci" data-style="tesla"><summary data-i18n="sci.tesla.title"></summary><div class="sci-body" data-i18n="sci.tesla" data-i18n-html></div></details>
+      <details class="sci" data-style="fluid"><summary data-i18n="sci.fluid.title"></summary><div class="sci-body" data-i18n="sci.fluid" data-i18n-html></div></details>
+      <details class="sci" data-style="optics"><summary data-i18n="sci.optics.title"></summary><div class="sci-body" data-i18n="sci.optics" data-i18n-html></div></details>
+      <details class="sci" data-style="oscilloscope"><summary data-i18n="sci.oscilloscope.title"></summary><div class="sci-body" data-i18n="sci.oscilloscope" data-i18n-html></div></details>
+      <details class="sci" data-style="meteo"><summary data-i18n="sci.meteo.title"></summary><div class="sci-body" data-i18n="sci.meteo" data-i18n-html></div></details>
+      <details class="sci" data-style="thermo"><summary data-i18n="sci.thermo.title"></summary><div class="sci-body" data-i18n="sci.thermo" data-i18n-html></div></details>
+      <details class="sci" data-style="robot"><summary data-i18n="sci.robot.title"></summary><div class="sci-body" data-i18n="sci.robot" data-i18n-html></div></details>
+      <details class="sci" data-style="complex"><summary data-i18n="sci.complex.title"></summary><div class="sci-body" data-i18n="sci.complex" data-i18n-html></div></details>
+      <details class="sci" data-style="blackhole"><summary data-i18n="sci.blackhole.title"></summary><div class="sci-body" data-i18n="sci.blackhole" data-i18n-html></div></details>
+      <details class="sci" data-style="physics"><summary data-i18n="sci.physics.title"></summary><div class="sci-body" data-i18n="sci.physics" data-i18n-html></div></details>
+      <details class="sci" data-style="relativity"><summary data-i18n="sci.relativity.title"></summary><div class="sci-body" data-i18n="sci.relativity" data-i18n-html></div></details>
+      <details class="sci" data-style="cipher"><summary data-i18n="sci.cipher.title"></summary><div class="sci-body" data-i18n="sci.cipher" data-i18n-html></div></details>
+      <details class="sci" data-style="evolution"><summary data-i18n="sci.evolution.title"></summary><div class="sci-body" data-i18n="sci.evolution" data-i18n-html></div></details>
+      <details class="sci" data-style="heat"><summary data-i18n="sci.heat.title"></summary><div class="sci-body" data-i18n="sci.heat" data-i18n-html></div></details>
+      <details class="sci" data-style="quantum"><summary data-i18n="sci.quantum.title"></summary><div class="sci-body" data-i18n="sci.quantum" data-i18n-html></div></details>
+      <details class="sci" data-style="three"><summary data-i18n="sci.three.title"></summary><div class="sci-body" data-i18n="sci.three" data-i18n-html></div></details>
+      <details class="sci" data-style="chladni"><summary data-i18n="sci.chladni.title"></summary><div class="sci-body" data-i18n="sci.chladni" data-i18n-html></div></details>
+      <details class="sci" data-style="hologram"><summary data-i18n="sci.hologram.title"></summary><div class="sci-body" data-i18n="sci.hologram" data-i18n-html></div></details>
+    </dialog>
+
+    <dialog id="saveDialog" class="help save-dialog" aria-labelledby="saveTitle">
+      <div class="export-head">
+        <h2 id="saveTitle" data-i18n="save.title">Sačuvaj ili odštampaj sliku</h2>
+        <button id="saveClose" type="button" data-i18n-aria="close" aria-label="Zatvori">×</button>
+      </div>
+      <label class="check-line"><span data-i18n="save.scale">Veličina PNG-a</span>
+        <select id="saveScale">
+          <option value="1">1×</option>
+          <option value="2" selected>2×</option>
+          <option value="4">4×</option>
+        </select>
+      </label>
+      <ul id="saveList" class="save-list"></ul>
+      <p class="hint" id="saveNote" data-i18n="save.note">Svaka slika je izračunata iz jednačina tvog natpisa. SVG ostaje vektorski (oštar u svakoj veličini), PNG je slika u pikselima, a štampa otvara pregled štampe sa slikom preko cele strane.</p>
+    </dialog>
+
+    <main class="app" id="app" data-section="write">
+      <nav class="rail" role="tablist" aria-orientation="vertical" data-i18n-aria="nav.aria" aria-label="Odeljci aplikacije">
+        <button type="button" role="tab" id="nav-write" data-section="write" aria-controls="screen" aria-selected="true"><span class="rail-ico" aria-hidden="true">∿</span><span data-i18n="nav.write">Ispis</span></button>
+        <button type="button" role="tab" id="nav-equations" data-section="equations" aria-controls="screen" aria-selected="false" tabindex="-1"><span class="rail-ico" aria-hidden="true">ƒ</span><span data-i18n="eq.title">Jednačine</span></button>
+        <button type="button" role="tab" id="nav-lab" data-section="lab" aria-controls="screen" aria-selected="false" tabindex="-1"><span class="rail-ico" aria-hidden="true">⚗</span><span data-i18n="lab.title">Laboratorija</span></button>
+        <button type="button" role="tab" id="nav-image" data-section="image" aria-controls="screen" aria-selected="false" tabindex="-1"><span class="rail-ico" aria-hidden="true">⎙</span><span data-i18n="img.title">Slika i štampa</span></button>
+      </nav>
+
+      <!-- The Player (O-117): the screen, its commands at the bottom and the panel of the section on the right. -->
+      <div class="player" id="player">
       <!-- The screen: fixed outside, the output of the selected section inside. -->
       <div class="panel screen" id="screen" role="tabpanel">
         <div class="pane" data-for="write">
@@ -506,7 +507,11 @@
 
       <!-- Below the screen: what can be done with it. -->
       <div class="panel commands" role="group" data-i18n-aria="cmd.aria" aria-label="Komande">
-        <button type="button" id="saveBtn" class="save-btn" aria-haspopup="dialog" data-i18n="save.button">⤓ Sačuvaj / štampaj</button>
+        <div class="cmd-tools">
+          <button type="button" id="saveBtn" class="save-btn" aria-haspopup="dialog" data-i18n="save.button">⤓ Sačuvaj / štampaj</button>
+          <button type="button" id="panelBtn" class="icon-btn" aria-controls="options" aria-pressed="true" data-i18n-title="player.panel" data-i18n-aria="player.panel" title="Prikaz i opcije" aria-label="Prikaz i opcije">⚙</button>
+          <button type="button" id="fullBtn" class="icon-btn" aria-pressed="false" data-i18n-title="player.full" data-i18n-aria="player.full" title="Ceo ekran" aria-label="Ceo ekran">⛶</button>
+        </div>
         <div class="cmd" data-for="write">
             <div class="anim-bar" role="group" data-i18n-aria="anim.aria" aria-label="Animacija ispisivanja">
               <button id="play" type="button" class="primary">▶ Ispiši</button>
@@ -982,6 +987,7 @@
         </div>
         </div>
       </aside>
+      </div>
     </main>
 
     <footer class="foot"><span class="foot-name">JNX MathGlyph</span> · <span id="brandFamily">A JJNN Lab project · powered by 2J2N Engine</span> · <span id="brandHolder">© JJNN Lab</span></footer>
