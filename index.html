@@ -6,8 +6,8 @@
     <meta name="description" content="JNX MathGlyph: tekst ispisan matematičkim jednačinama." />
     <title>JNX MathGlyph</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d3b6e'/%3E%3Cpath d='M6 22 C 10 4, 14 4, 16 16 S 22 28, 26 10' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-BNuCgJzB.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Bb1hTeo8.css">
+    <script type="module" crossorigin src="./assets/index-Bq6Q6a4h.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CMPA3OSA.css">
   </head>
   <!--
     Texts: every element with data-i18n="key" is filled from src/i18n.ts (sr, sr-Cyrl, en);
@@ -45,6 +45,7 @@
               <option value="optics" data-i18n="style.optics">Optika: anamorfoza (ogledalo limenka)</option>
               <option value="fluid" data-i18n="style.fluid">Mehanika fluida: vrtlog u vodi</option>
               <option value="tesla" data-i18n="style.tesla">Tesla: obrtno magnetno polje</option>
+              <option value="football" data-i18n="style.football">Fizika fudbala: falš (Magnusova sila)</option>
               <option value="geo" data-i18n="style.geo">GPS: rute preko Zemlje</option>
               <option value="bits" data-i18n="style.bits">IT: bitmapa (pikseli i bajtovi)</option>
               <option value="neural" data-i18n="style.neural">Neuronska mreža: tanh neuroni</option>
@@ -148,6 +149,18 @@
             </select>
           </label>
           <span class="field-hint" data-i18n="geo.hint"></span>
+        </div>
+
+        <div class="field" id="footballField" hidden>
+          <label class="field">
+            <span class="label" data-i18n="football.speed">Brzina udarca</span>
+            <select id="footballSpeed">
+              <option value="15" data-i18n="football.s15">15 m/s (54 km/h, dodavanje)</option>
+              <option value="25" selected data-i18n="football.s25">25 m/s (90 km/h, slobodan udarac)</option>
+              <option value="33" data-i18n="football.s33">33 m/s (119 km/h, jak šut)</option>
+            </select>
+          </label>
+          <span class="field-hint" data-i18n="football.hint"></span>
         </div>
 
         <div class="field" id="teslaField" hidden>
@@ -306,6 +319,7 @@
       <details class="sci" data-style="neural"><summary data-i18n="sci.neural.title"></summary><div class="sci-body" data-i18n="sci.neural" data-i18n-html></div></details>
       <details class="sci" data-style="bits"><summary data-i18n="sci.bits.title"></summary><div class="sci-body" data-i18n="sci.bits" data-i18n-html></div></details>
       <details class="sci" data-style="geo"><summary data-i18n="sci.geo.title"></summary><div class="sci-body" data-i18n="sci.geo" data-i18n-html></div></details>
+      <details class="sci" data-style="football"><summary data-i18n="sci.football.title"></summary><div class="sci-body" data-i18n="sci.football" data-i18n-html></div></details>
       <details class="sci" data-style="tesla"><summary data-i18n="sci.tesla.title"></summary><div class="sci-body" data-i18n="sci.tesla" data-i18n-html></div></details>
       <details class="sci" data-style="fluid"><summary data-i18n="sci.fluid.title"></summary><div class="sci-body" data-i18n="sci.fluid" data-i18n-html></div></details>
       <details class="sci" data-style="optics"><summary data-i18n="sci.optics.title"></summary><div class="sci-body" data-i18n="sci.optics" data-i18n-html></div></details>
