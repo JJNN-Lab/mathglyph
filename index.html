@@ -6,8 +6,8 @@
     <meta name="description" content="JNX MathGlyph: tekst ispisan matematičkim jednačinama." />
     <title>JNX MathGlyph</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d3b6e'/%3E%3Cpath d='M6 22 C 10 4, 14 4, 16 16 S 22 28, 26 10' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-Bq6Q6a4h.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CMPA3OSA.css">
+    <script type="module" crossorigin src="./assets/index-aVb8-8kB.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-4EGHQcdK.css">
   </head>
   <!--
     Texts: every element with data-i18n="key" is filled from src/i18n.ts (sr, sr-Cyrl, en);
@@ -46,6 +46,7 @@
               <option value="fluid" data-i18n="style.fluid">Mehanika fluida: vrtlog u vodi</option>
               <option value="tesla" data-i18n="style.tesla">Tesla: obrtno magnetno polje</option>
               <option value="football" data-i18n="style.football">Fizika fudbala: falš (Magnusova sila)</option>
+              <option value="statistics" data-i18n="style.statistics">Statistika: slova iz merenja (regresija)</option>
               <option value="geo" data-i18n="style.geo">GPS: rute preko Zemlje</option>
               <option value="bits" data-i18n="style.bits">IT: bitmapa (pikseli i bajtovi)</option>
               <option value="neural" data-i18n="style.neural">Neuronska mreža: tanh neuroni</option>
@@ -149,6 +150,22 @@
             </select>
           </label>
           <span class="field-hint" data-i18n="geo.hint"></span>
+        </div>
+
+        <div class="field" id="statsField" hidden>
+          <label class="field">
+            <span class="label"><span data-i18n="stat.sigma">Šum merenja σ</span> <output id="statsSigmaOut"></output></span>
+            <input id="statsSigma" type="range" min="0" max="1" step="0.05" value="0.25" />
+          </label>
+          <label class="field">
+            <span class="label" data-i18n="stat.density">Merenja po jedinici</span>
+            <select id="statsDensity">
+              <option value="1">1</option>
+              <option value="2" selected>2</option>
+              <option value="4">4</option>
+            </select>
+          </label>
+          <span class="field-hint" data-i18n="stat.hint"></span>
         </div>
 
         <div class="field" id="footballField" hidden>
@@ -319,6 +336,7 @@
       <details class="sci" data-style="neural"><summary data-i18n="sci.neural.title"></summary><div class="sci-body" data-i18n="sci.neural" data-i18n-html></div></details>
       <details class="sci" data-style="bits"><summary data-i18n="sci.bits.title"></summary><div class="sci-body" data-i18n="sci.bits" data-i18n-html></div></details>
       <details class="sci" data-style="geo"><summary data-i18n="sci.geo.title"></summary><div class="sci-body" data-i18n="sci.geo" data-i18n-html></div></details>
+      <details class="sci" data-style="statistics"><summary data-i18n="sci.statistics.title"></summary><div class="sci-body" data-i18n="sci.statistics" data-i18n-html></div></details>
       <details class="sci" data-style="football"><summary data-i18n="sci.football.title"></summary><div class="sci-body" data-i18n="sci.football" data-i18n-html></div></details>
       <details class="sci" data-style="tesla"><summary data-i18n="sci.tesla.title"></summary><div class="sci-body" data-i18n="sci.tesla" data-i18n-html></div></details>
       <details class="sci" data-style="fluid"><summary data-i18n="sci.fluid.title"></summary><div class="sci-body" data-i18n="sci.fluid" data-i18n-html></div></details>
@@ -331,6 +349,7 @@
       <details class="sci" data-style="blackhole"><summary data-i18n="sci.blackhole.title"></summary><div class="sci-body" data-i18n="sci.blackhole" data-i18n-html></div></details>
       <details class="sci" data-style="physics"><summary data-i18n="sci.physics.title"></summary><div class="sci-body" data-i18n="sci.physics" data-i18n-html></div></details>
       <details class="sci" data-style="relativity"><summary data-i18n="sci.relativity.title"></summary><div class="sci-body" data-i18n="sci.relativity" data-i18n-html></div></details>
+      <details class="sci" data-style="elections"><summary data-i18n="sci.elections.title"></summary><div class="sci-body" data-i18n="sci.elections" data-i18n-html></div></details>
       <details class="sci" data-style="computus"><summary data-i18n="sci.computus.title"></summary><div class="sci-body" data-i18n="sci.computus" data-i18n-html></div></details>
       <details class="sci" data-style="improbability"><summary data-i18n="sci.improbability.title"></summary><div class="sci-body" data-i18n="sci.improbability" data-i18n-html></div></details>
       <details class="sci" data-style="cipher"><summary data-i18n="sci.cipher.title"></summary><div class="sci-body" data-i18n="sci.cipher" data-i18n-html></div></details>
@@ -431,6 +450,10 @@
               <div id="cipherFreq" class="cipher-freq"></div>
               <div id="cipherMachine" class="cipher-machine"></div>
             </div>
+          </div>
+          <div id="electPanel" class="wave-panel lab-screen" hidden>
+            <div id="electPlot" class="rel-plot elect-plot"></div>
+            <div id="electChart" class="pash-chart elect-chart"></div>
           </div>
           <div id="pashPanel" class="wave-panel lab-screen" hidden>
             <div id="pashPlot" class="rel-plot pash-plot"></div>
@@ -651,6 +674,7 @@
             <button type="button" role="tab" data-format="relativnost" aria-selected="false" data-i18n="tab.relativnost">Relativnost</button>
             <button type="button" role="tab" data-format="trid" aria-selected="false" data-i18n="tab.trid">3D</button>
             <button type="button" role="tab" data-format="sifre" aria-selected="false" data-i18n="tab.sifre">Šifre</button>
+            <button type="button" role="tab" data-format="izbori" aria-selected="false" data-i18n="tab.izbori">Izbori</button>
             <button type="button" role="tab" data-format="pashalija" aria-selected="false" data-i18n="tab.pashalija">Pashalija</button>
             <button type="button" role="tab" data-format="neverovatnoca" aria-selected="false" data-i18n="tab.neverovatnoca">Neverovatnoća</button>
             <button type="button" role="tab" data-format="staako" aria-selected="false" data-i18n="tab.staako">Šta ako?</button>
@@ -785,6 +809,30 @@
             <p class="hint" id="cipherNote" aria-live="polite"></p>
             <pre id="cipherEq" class="export-text wave-eq"></pre>
             <button type="button" class="link-btn" data-sci="cipher" data-i18n="sci.button">Kako ovo radi?</button>
+          </div>
+          <div class="lab-ctl" data-panel="electPanel" hidden>
+            <div class="wave-controls">
+              <button type="button" id="electExample" data-i18n="elect.example">Primer izbora</button>
+              <button type="button" id="electFromText" data-i18n="elect.fromText">Liste iz natpisa</button>
+            </div>
+            <table class="elect-table">
+              <thead><tr><th data-i18n="elect.name">Lista</th><th data-i18n="elect.votes">Glasovi</th><th data-i18n="elect.minorityShort" title="Lista nacionalne manjine">M</th></tr></thead>
+              <tbody id="electRows">
+                <tr><td><input type="text" class="elect-name" maxlength="12" data-i18n-aria="elect.name" aria-label="Lista" /></td><td><input type="number" class="elect-votes" min="0" step="1000" data-i18n-aria="elect.votes" aria-label="Glasovi" /></td><td><input type="checkbox" class="elect-min" data-i18n-aria="elect.minority" aria-label="Manjinska lista" /></td></tr>
+                <tr><td><input type="text" class="elect-name" maxlength="12" data-i18n-aria="elect.name" aria-label="Lista" /></td><td><input type="number" class="elect-votes" min="0" step="1000" data-i18n-aria="elect.votes" aria-label="Glasovi" /></td><td><input type="checkbox" class="elect-min" data-i18n-aria="elect.minority" aria-label="Manjinska lista" /></td></tr>
+                <tr><td><input type="text" class="elect-name" maxlength="12" data-i18n-aria="elect.name" aria-label="Lista" /></td><td><input type="number" class="elect-votes" min="0" step="1000" data-i18n-aria="elect.votes" aria-label="Glasovi" /></td><td><input type="checkbox" class="elect-min" data-i18n-aria="elect.minority" aria-label="Manjinska lista" /></td></tr>
+                <tr><td><input type="text" class="elect-name" maxlength="12" data-i18n-aria="elect.name" aria-label="Lista" /></td><td><input type="number" class="elect-votes" min="0" step="1000" data-i18n-aria="elect.votes" aria-label="Glasovi" /></td><td><input type="checkbox" class="elect-min" data-i18n-aria="elect.minority" aria-label="Manjinska lista" /></td></tr>
+                <tr><td><input type="text" class="elect-name" maxlength="12" data-i18n-aria="elect.name" aria-label="Lista" /></td><td><input type="number" class="elect-votes" min="0" step="1000" data-i18n-aria="elect.votes" aria-label="Glasovi" /></td><td><input type="checkbox" class="elect-min" data-i18n-aria="elect.minority" aria-label="Manjinska lista" /></td></tr>
+                <tr><td><input type="text" class="elect-name" maxlength="12" data-i18n-aria="elect.name" aria-label="Lista" /></td><td><input type="number" class="elect-votes" min="0" step="1000" data-i18n-aria="elect.votes" aria-label="Glasovi" /></td><td><input type="checkbox" class="elect-min" data-i18n-aria="elect.minority" aria-label="Manjinska lista" /></td></tr>
+              </tbody>
+            </table>
+            <label class="field">
+              <span class="label" data-i18n="elect.invalid">Nevažeći listići</span>
+              <input type="number" id="electInvalid" min="0" step="1000" value="60000" />
+            </label>
+            <p class="hint" id="electNote" aria-live="polite"></p>
+            <pre id="electEq" class="export-text wave-eq"></pre>
+            <button type="button" class="link-btn" data-sci="elections" data-i18n="sci.button">Kako ovo radi?</button>
           </div>
           <div class="lab-ctl" data-panel="pashPanel" hidden>
             <div class="wave-controls pash-year">
