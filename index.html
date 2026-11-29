@@ -6,8 +6,8 @@
     <meta name="description" content="JNX MathGlyph: tekst ispisan matematičkim jednačinama." />
     <title>JNX MathGlyph</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d3b6e'/%3E%3Cpath d='M6 22 C 10 4, 14 4, 16 16 S 22 28, 26 10' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-i_Nds_78.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Df6OAXDt.css">
+    <script type="module" crossorigin src="./assets/index-BNuCgJzB.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bb1hTeo8.css">
   </head>
   <!--
     Texts: every element with data-i18n="key" is filled from src/i18n.ts (sr, sr-Cyrl, en);
@@ -317,6 +317,7 @@
       <details class="sci" data-style="blackhole"><summary data-i18n="sci.blackhole.title"></summary><div class="sci-body" data-i18n="sci.blackhole" data-i18n-html></div></details>
       <details class="sci" data-style="physics"><summary data-i18n="sci.physics.title"></summary><div class="sci-body" data-i18n="sci.physics" data-i18n-html></div></details>
       <details class="sci" data-style="relativity"><summary data-i18n="sci.relativity.title"></summary><div class="sci-body" data-i18n="sci.relativity" data-i18n-html></div></details>
+      <details class="sci" data-style="computus"><summary data-i18n="sci.computus.title"></summary><div class="sci-body" data-i18n="sci.computus" data-i18n-html></div></details>
       <details class="sci" data-style="improbability"><summary data-i18n="sci.improbability.title"></summary><div class="sci-body" data-i18n="sci.improbability" data-i18n-html></div></details>
       <details class="sci" data-style="cipher"><summary data-i18n="sci.cipher.title"></summary><div class="sci-body" data-i18n="sci.cipher" data-i18n-html></div></details>
       <details class="sci" data-style="evolution"><summary data-i18n="sci.evolution.title"></summary><div class="sci-body" data-i18n="sci.evolution" data-i18n-html></div></details>
@@ -416,6 +417,10 @@
               <div id="cipherFreq" class="cipher-freq"></div>
               <div id="cipherMachine" class="cipher-machine"></div>
             </div>
+          </div>
+          <div id="pashPanel" class="wave-panel lab-screen" hidden>
+            <div id="pashPlot" class="rel-plot pash-plot"></div>
+            <div id="pashChart" class="pash-chart"></div>
           </div>
           <div id="improbPanel" class="wave-panel lab-screen" hidden>
             <canvas id="improbCanvas" class="improb-canvas" width="1200" height="600" role="img" data-i18n-aria="improb.aria" aria-label="Molekuli gasa i natpis koji pokušavaju da ispišu"></canvas>
@@ -632,6 +637,7 @@
             <button type="button" role="tab" data-format="relativnost" aria-selected="false" data-i18n="tab.relativnost">Relativnost</button>
             <button type="button" role="tab" data-format="trid" aria-selected="false" data-i18n="tab.trid">3D</button>
             <button type="button" role="tab" data-format="sifre" aria-selected="false" data-i18n="tab.sifre">Šifre</button>
+            <button type="button" role="tab" data-format="pashalija" aria-selected="false" data-i18n="tab.pashalija">Pashalija</button>
             <button type="button" role="tab" data-format="neverovatnoca" aria-selected="false" data-i18n="tab.neverovatnoca">Neverovatnoća</button>
             <button type="button" role="tab" data-format="staako" aria-selected="false" data-i18n="tab.staako">Šta ako?</button>
           </div>
@@ -765,6 +771,24 @@
             <p class="hint" id="cipherNote" aria-live="polite"></p>
             <pre id="cipherEq" class="export-text wave-eq"></pre>
             <button type="button" class="link-btn" data-sci="cipher" data-i18n="sci.button">Kako ovo radi?</button>
+          </div>
+          <div class="lab-ctl" data-panel="pashPanel" hidden>
+            <div class="wave-controls pash-year">
+              <button type="button" id="pashPrev" data-i18n-aria="pash.prev" aria-label="Prethodna godina">◀</button>
+              <label class="field">
+                <span class="label" data-i18n="pash.year">Godina</span>
+                <input type="number" id="pashYear" min="1583" max="4099" step="1" value="2026" />
+              </label>
+              <button type="button" id="pashNext" data-i18n-aria="pash.next" aria-label="Sledeća godina">▶</button>
+            </div>
+            <p class="hint" id="pashNote" aria-live="polite"></p>
+            <label class="field">
+              <span class="label" data-i18n="pash.number">Broj u staroćirilička slova</span>
+              <input type="number" id="pashNum" min="1" max="999999" step="1" value="1389" />
+            </label>
+            <output id="pashNumOut" class="pash-num" for="pashNum"></output>
+            <pre id="pashEq" class="export-text wave-eq"></pre>
+            <button type="button" class="link-btn" data-sci="computus" data-i18n="sci.button">Kako ovo radi?</button>
           </div>
           <div class="lab-ctl" data-panel="improbPanel" hidden>
             <div class="wave-controls">
