@@ -1,4 +1,4 @@
 # JNX MathGlyph
 
-Built app only (GitHub Pages). Built from source commit `c21e80b` on 2026-11-29.
+Built app only (GitHub Pages). Built from source commit `2732f78` on 2026-11-29.
 Third-party licenses: [LICENSES.txt](LICENSES.txt). The source code is not public.
