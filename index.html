@@ -6,8 +6,8 @@
     <meta name="description" content="JNX MathGlyph: tekst ispisan matematičkim jednačinama." />
     <title>JNX MathGlyph</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d3b6e'/%3E%3Cpath d='M6 22 C 10 4, 14 4, 16 16 S 22 28, 26 10' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-zme7rgXN.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DlleWNi3.css">
+    <script type="module" crossorigin src="./assets/index-CNYgX91A.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Do7y55go.css">
   </head>
   <!--
     Texts: every element with data-i18n="key" is filled from src/i18n.ts (sr, sr-Cyrl, en);
@@ -16,7 +16,7 @@
   -->
   <body>
     <header class="top">
-      <div class="brand">
+      <div class="brand" id="homeLink" role="link" tabindex="0" data-i18n-title="home.aria" title="Na početni ekran (Ispis)">
         <h1>JNX MathGlyph</h1>
         <p class="tagline">Words written by mathematics.</p>
       </div>
@@ -307,6 +307,7 @@
             <option value="system" data-i18n="appTheme.system">Sistemski</option>
           </select>
         </label>
+        <button id="aboutBtn" type="button" data-i18n="header.about">O nama</button>
         <button id="helpBtn" type="button" data-i18n="header.help">Pomoć</button>
         <span class="version" id="version"></span>
       </div>
@@ -319,6 +320,22 @@
       </div>
       <div class="help-body" data-i18n="help.body" data-i18n-html></div>
       <p class="hint" id="helpVersion"></p>
+    </dialog>
+
+    <dialog id="about" class="help about" aria-labelledby="aboutTitle">
+      <div class="export-head">
+        <h2 id="aboutTitle" data-i18n="about.title">O nama</h2>
+        <button id="aboutClose" type="button" data-i18n-aria="close" aria-label="Zatvori">×</button>
+      </div>
+      <div class="about-wrap">
+        <div class="tabs about-tabs" role="tablist" aria-orientation="vertical" data-i18n-aria="about.title" aria-label="O nama">
+          <button type="button" role="tab" id="aboutTab-app" data-about-tab="app" aria-controls="aboutPanel" aria-selected="true" data-i18n="about.tab.app">O JNX MathGlyph-u</button>
+          <button type="button" role="tab" id="aboutTab-lab" data-about-tab="lab" aria-controls="aboutPanel" aria-selected="false" tabindex="-1" data-i18n="about.tab.lab">O JJNN Lab-u</button>
+          <button type="button" role="tab" id="aboutTab-news" data-about-tab="news" aria-controls="aboutPanel" aria-selected="false" tabindex="-1" data-i18n="about.tab.news">Šta je novo</button>
+          <button type="button" role="tab" id="aboutTab-licenses" data-about-tab="licenses" aria-controls="aboutPanel" aria-selected="false" tabindex="-1" data-i18n="about.tab.licenses">Licence i zahvalnice</button>
+        </div>
+        <div class="about-body" id="aboutPanel" role="tabpanel" aria-labelledby="aboutTab-app" tabindex="0"></div>
+      </div>
     </dialog>
 
     <dialog id="science" class="help science" aria-labelledby="sciTitle">
@@ -1102,7 +1119,7 @@
       </div>
     </main>
 
-    <footer class="foot"><span class="foot-name">JNX MathGlyph</span> · <span id="brandFamily">A JJNN Lab project · powered by 2J2N Engine</span> · <span id="brandHolder">© JJNN Lab</span></footer>
+    <footer class="foot"><button type="button" class="foot-name foot-link" data-about="app">JNX MathGlyph</button> · <span id="brandFamily">A JJNN Lab project · powered by 2J2N Engine</span> · <button type="button" class="foot-link" data-about="lab"><span id="brandHolder">© JJNN Lab</span></button></footer>
 
   </body>
 </html>
